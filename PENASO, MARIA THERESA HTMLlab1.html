@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Maria Theresa Penaso - HTML Lab 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #4a004a;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+            background-image: url('https://th.bing.com/th?q=Kathryn+Bernardo+Fashion&w=120&h=120&c=1&rs=1&qlt=70&o=7&cb=1&pid=InlineBlock&rm=3&mkt=en-PH&cc=PH&setlang=en&adlt=moderate&t=1&mw=247');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3 {
+            color: #cc0066;
+        }
+
+        .tabs {
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            background-color: rgba(255, 182, 193, 0.8);
+            color: #4a004a;
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .tabs button:hover {
+            background-color: #ff69b4;
+            color: white;
+        }
+
+        .section {
+            display: none;
+            background-color: rgba(255, 240, 245, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .welcome {
+            display: block;
+            background-color: rgba(255, 240, 245, 0.85);
+            padding: 30px;
+            border-radius: 10px;
+            width: 70%;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .welcome button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .home-text {
+            color: #d1006f;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        ul, ol {
+            width: 40%;
+            margin: 10px auto;
+            text-align: left;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: 20px auto;
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        table, th, td {
+            border: 1px solid #ff69b4;
+        }
+
+        th {
+            background-color: #ffb6c1;
+        }
+
+        th, td {
+            padding: 10px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #ffe6f8;
+        }
+
+        img {
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            margin: 10px;
+        }
+
+        .image-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .image-link a {
+            color: #cc0066;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .image-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <script>
+        function openTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll(".section").forEach(sec => sec.style.display = "none");
+
+            // Show the clicked section
+            document.getElementById(tabId).style.display = "block";
+
+            // If it's the image tab, insert the image dynamically
+            if(tabId === "image") {
+                const imgContainer = document.getElementById("image-content");
+                if (!imgContainer.innerHTML) { // prevent multiple insertions
+                    const img = document.createElement("img");
+                    img.src = "https://th.bing.com/th/id/OIP._buZxzaevRRi0JF02IDP1QHaJN?w=155&h=192&c=7&r=0&o=7&pid=1.7&rm=3";
+                    img.alt = "My Picture";
+                    imgContainer.appendChild(img);
+                }
+            }
+        }
+
+        function proceed() {
+            document.getElementById("welcome").style.display = "none";
+            document.getElementById("tabs").style.display = "block";
+            openTab("home"); // default tab after welcome
+        }
+
+        window.onload = function() {
+            alert("Welcome Maria Theresa! This is your HTML Lab page.");
+        };
+    </script>
+</head>
+<body>
+
+    <h1>MY HTML WEB PAGE</h1>
+
+    <!-- Welcome Screen -->
+    <div class="welcome" id="welcome">
+        <h2>Welcome, Maria Theresa!</h2>
+        <p>This webpage is my personal HTML5 laboratory activity. Click below to explore lists, tables, images, and links.</p>
+        <button onclick="proceed()">Proceed</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabs">
+        <button onclick="openTab('home')">Home</button>
+        <button onclick="openTab('lists')">Lists</button>
+        <button onclick="openTab('table')">Student Info</button>
+        <button onclick="openTab('image')">Image</button>
+        <button onclick="openTab('link')">Link</button>
+    </div>
+
+    <!-- Sections -->
+    <div class="section" id="home">
+        <h2>About HTML5</h2>
+        <p class="home-text">
+            HTML5 is the latest version of the HyperText Markup Language used to create and structure web pages. 
+            It supports multimedia, improves performance, and helps build interactive websites.
+        </p>
+    </div>
+
+    <div class="section" id="lists">
+        <h2>Laboratory Task 2: Lists</h2>
+        <h3>Unordered List</h3>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ul>
+        <h3>Ordered List</h3>
+        <ol>
+            <li>Plan the webpage</li>
+            <li>Write the HTML code</li>
+            <li>Test in a browser</li>
+        </ol>
+    </div>
+
+    <div class="section" id="table">
+        <h2>Student Information</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Year Level</th>
+            </tr>
+            <tr>
+                <td>Maria Theresa C. Penaso</td>
+                <td>BS Information Technology</td>
+                <td>3rd Year</td>
+            </tr>
+            <tr>
+                <td>Marie Antonette D. Rodrigo</td>
+                <td>BS Information Technology</td>
+                <td>3rd Year</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section" id="image">
+        <h1>KATHRYN BERNARDO</h1>
+        
+        <div id="image-content"></div> <!-- Image will appear here when clicked -->
+    </div>
+
+    <div class="section" id="link">
+        <h2>Useful Link</h2>
+        <p>
+            Visit <a href="https://www.w3schools.com" target="_blank">W3Schools</a> for tutorials and HTML practice.
+        </p>
+    </div>
+
+</body>
+</html>
